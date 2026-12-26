@@ -762,7 +762,6 @@ UAP-ML-Sentimen-Ulasan-Hotel/
 
 <div align="center">
 
-**Made with ❤️ for Praktikum Machine Learning — UAP Semester 7**
 
 | Metrik | BiLSTM | DistilBERT |
 |--------|--------|-----------|
