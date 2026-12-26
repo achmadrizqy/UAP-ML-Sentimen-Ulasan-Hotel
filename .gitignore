@@ -1,0 +1,14 @@
+# Data dan model besar (jangan diunggah ke GitHub)
+data/
+app/models/distilbert_model/
+app/models/distilbert_checkpoint.weights.h5
+
+# Python / editor
+.venv/
+__pycache__/
+*.pyc
+.pdm-python
+.ipynb_checkpoints/
+
+# Arsip sementara (jangan commit file zip ke repo)
+*.zip
