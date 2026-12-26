@@ -1,0 +1,20 @@
+{
+  "model": "BiLSTM",
+  "accuracy": 0.9453333333333334,
+  "precision_macro": 0.945536101763647,
+  "recall_macro": 0.9453333333333334,
+  "f1_macro": 0.94532711277372,
+  "test_loss": 0.15572631359100342,
+  "train_minutes": 0.51,
+  "epochs_run": 4,
+  "n_params": 2595585,
+  "hyperparameters": {
+    "vocab_size": 19441,
+    "max_len": 39,
+    "embed_dim": 128,
+    "lstm_units": 64,
+    "dropout": 0.4,
+    "batch_size": 128,
+    "lr": 0.001
+  }
+}

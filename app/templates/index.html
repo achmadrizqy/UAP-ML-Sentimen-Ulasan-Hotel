@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Analisis Sentimen Ulasan Hotel | BiLSTM vs DistilBERT</title>
+  <link rel="preload" href="{{ url_for('static', filename='fonts/plus-jakarta-sans-latin-wght-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <noscript><style>#landing { display: none !important; } #app[hidden] { display: block !important; } body { overflow: auto !important; }</style></noscript>
+</head>
+<body class="is-landing">
+  <div class="bg" aria-hidden="true"><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span></div>
+
+  <!-- ================= LANDING: sentuh di mana saja untuk masuk ================= -->
+  <section id="landing" tabindex="0" role="button" aria-label="Sentuh di mana saja untuk masuk ke halaman utama">
+    <div class="l-inner">
+      <div class="l-text">
+        <p class="eyebrow">UAP Machine Learning</p>
+        <h1 class="l-title">Dua kolom,<br><span class="grad">dua suasana hati.</span></h1>
+        <div class="l-story">
+          <p>Setiap tamu hotel diminta menulis dua hal: apa yang mereka sukai, dan apa yang mengecewakan. Dataset ini menyimpan lebih dari 515 ribu ulasan dari 1.493 hotel mewah di Eropa, dikumpulkan dari Booking.com pada 2015 sampai 2017.</p>
+          <p>Kami memisahkan kedua kolom itu menjadi 60.000 ulasan berlabel positif dan negatif, lalu mengajari dua model, <strong>BiLSTM</strong> dan <strong>DistilBERT</strong>, untuk membedakan puas dan kecewa.</p>
+          <p>Tapi perasaan jarang hitam-putih. Ketika kedua model tidak sepakat, itulah tanda sebuah ulasan berada di wilayah abu-abu.</p>
+        </div>
+        <div class="l-stats">
+          <div class="stat"><strong>515.738</strong><span>ulasan asli</span></div>
+          <div class="stat"><strong>1.493</strong><span>hotel di Eropa</span></div>
+          <div class="stat"><strong>60.000</strong><span>ulasan untuk training</span></div>
+          <div class="stat"><strong>2</strong><span>model dibandingkan</span></div>
+        </div>
+      </div>
+
+      <div class="l-bubbles" aria-hidden="true">
+        <div class="bubble b1">
+          <span class="tag pos">Positive_Review</span>
+          <p>Friendly staff and a spotless room. We would happily come back.</p>
+        </div>
+        <div class="bubble b2">
+          <span class="tag neg">Negative_Review</span>
+          <p>The air conditioning was broken and nobody came to fix it.</p>
+        </div>
+        <div class="bubble b3">
+          <span class="tag amb">Ambigu</span>
+          <p>Great location, but the breakfast was not good.</p>
+        </div>
+        <p class="caption">Ilustrasi contoh ulasan, bukan kutipan langsung dari dataset.</p>
+      </div>
+
+      <p class="l-hint"><span class="dot"></span>Sentuh di mana saja untuk memulai</p>
+    </div>
+  </section>
+
+  <!-- ================= HALAMAN UTAMA ================= -->
+  <div id="app" hidden>
+    <header class="hero">
+      <div class="wrap">
+        <p class="eyebrow">UAP Machine Learning</p>
+        <h1 tabindex="-1">Analisis Sentimen Ulasan Hotel</h1>
+        <p class="sub">Tulis ulasan hotel dalam <strong>bahasa Inggris</strong>, lalu bandingkan penilaian model <strong>BiLSTM</strong> dan <strong>DistilBERT</strong>.</p>
+        <div id="status" class="status" aria-live="polite">Memeriksa model...</div>
+      </div>
+    </header>
+
+    <nav class="tabs wrap" role="tablist">
+      <button class="tab-btn active" data-tab="analisis" role="tab">Analisis</button>
+      <button class="tab-btn" data-tab="perbandingan" role="tab">Perbandingan Model</button>
+      <button class="tab-btn" data-tab="tentang" role="tab">Tentang</button>
+    </nav>
+
+    <main class="wrap">
+      <!-- ===== ANALISIS ===== -->
+      <section id="tab-analisis" class="tab-panel active">
+        <div class="card">
+          <label for="review" class="label">Ulasan hotel</label>
+          <textarea id="review" rows="5" maxlength="2000" placeholder="Contoh: The staff were friendly and the room was spotless, but breakfast was average."></textarea>
+          <div class="row between">
+            <span class="muted small"><span id="count">0</span> / 2000 karakter</span>
+            <div class="row gap">
+              <button id="clear" class="btn ghost" type="button">Bersihkan</button>
+              <button id="analyze" class="btn primary" type="button">Analisis Sentimen</button>
+            </div>
+          </div>
+          <div class="chips-wrap">
+            <span class="muted small">Coba contoh:</span>
+            <div id="examples" class="chips"></div>
+          </div>
+        </div>
+
+        <p id="error" class="alert" hidden></p>
+        <div id="loading" class="loading" hidden><span class="spinner"></span> Menganalisis...</div>
+
+        <div id="verdict" hidden></div>
+        <div id="agree" class="agree" hidden></div>
+        <div id="detail-head" class="detail-head" hidden>
+          <h2>Rincian tiap model</h2>
+          <p class="muted small">Penilaian masing-masing model, sebagai penjelasan di balik hasil akhir di atas.</p>
+        </div>
+        <div id="results" class="grid two"></div>
+      </section>
+
+      <!-- ===== PERBANDINGAN ===== -->
+      <section id="tab-perbandingan" class="tab-panel">
+        <div class="card">
+          <h2>Metrik pada Data Test</h2>
+          <p class="muted small">Dihitung dari 6.000 ulasan test yang sama untuk kedua model. Skala batang 80%&ndash;100%.</p>
+          <div id="metrics-bars"></div>
+          <div class="table-scroll"><table id="metrics-table"></table></div>
+        </div>
+        <div class="card">
+          <h2>Grafik Hasil Evaluasi</h2>
+          <div class="figs">
+            <figure><img src="{{ url_for('static', filename='figures/metric_comparison.png') }}" alt="Perbandingan metrik" onerror="this.closest('figure').hidden=true"><figcaption>Perbandingan metrik</figcaption></figure>
+            <figure><img src="{{ url_for('static', filename='figures/confusion_matrices.png') }}" alt="Confusion matrix" onerror="this.closest('figure').hidden=true"><figcaption>Confusion matrix</figcaption></figure>
+            <figure><img src="{{ url_for('static', filename='figures/accuracy_by_length.png') }}" alt="Akurasi berdasarkan panjang teks" onerror="this.closest('figure').hidden=true"><figcaption>Akurasi berdasarkan panjang teks</figcaption></figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== TENTANG ===== -->
+      <section id="tab-tentang" class="tab-panel">
+        <div class="card prose">
+          <h2>Tentang Proyek</h2>
+          <p>Aplikasi ini adalah bagian dari Ujian Akhir Praktikum Machine Learning. Tujuannya mengklasifikasikan sentimen ulasan tamu hotel (positif atau negatif) dan membandingkan dua model deep learning.</p>
+          <h3>Dataset</h3>
+          <p><a href="https://www.kaggle.com/datasets/jiashenliu/515k-hotel-reviews-data-in-europe" target="_blank" rel="noopener">515K Hotel Reviews Data in Europe</a> (Kaggle), berasal dari Booking.com. Kolom <em>Positive_Review</em> dan <em>Negative_Review</em> dijadikan data berlabel, lalu dibersihkan dan diseimbangkan menjadi 60.000 ulasan (80% train, 10% validasi, 10% test).</p>
+          <h3>Model</h3>
+          <ul>
+            <li><strong>BiLSTM</strong>: dilatih dari nol (Embedding &rarr; Bidirectional LSTM &rarr; Dense). Ringan dan cepat.</li>
+            <li><strong>DistilBERT</strong>: model Transformer pre-trained yang di-<em>fine-tune</em> (transfer learning). Lebih akurat, tetapi lebih besar dan lebih lambat.</li>
+          </ul>
+          <h3>Hasil "Netral / Ambigu"</h3>
+          <p>Model hanya dilatih untuk dua kelas. "Netral / Ambigu" adalah <strong>aturan di aplikasi</strong>, bukan kelas ketiga hasil training: hasil dinyatakan ambigu jika kedua model berbeda pendapat, atau jika keyakinan salah satu model di bawah <span id="thr">70</span>%. Akurasi kedua model pada data test tidak dihitung untuk kategori ini.</p>
+          <h3>Penjelasan kata berpengaruh (LIME)</h3>
+          <p>Tombol <em>Jelaskan</em> memakai LIME: sebagian kata dihilangkan secara acak, lalu dilihat bagaimana prediksi berubah. Kata berwarna <span class="tag pos">hijau</span> mendorong ke Positif, kata <span class="tag neg">merah</span> mendorong ke Negatif.</p>
+          <h3>Keterbatasan</h3>
+          <ul>
+            <li>Model hanya dilatih pada ulasan <strong>bahasa Inggris</strong> tentang hotel mewah di Eropa.</li>
+            <li>Label berasal dari kolom tempat ulasan ditulis, bukan penilaian manusia. Kalimat seperti <em>"Not bad at all"</em> sering ditulis di kolom negatif sehingga bisa diprediksi negatif.</li>
+            <li>Ulasan bernada campuran (ada pujian dan keluhan) sulit diklasifikasikan dua kelas.</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="wrap muted small">UAP Machine Learning 2026</footer>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "model": "DistilBERT",
+  "accuracy": 0.9643333333333334,
+  "precision_macro": 0.9648092980545411,
+  "recall_macro": 0.9643333333333333,
+  "f1_macro": 0.9643242003286174,
+  "test_loss": 0.1141166090965271,
+  "train_minutes": 15.97,
+  "epochs_run": 2,
+  "n_params": 66955010,
+  "hyperparameters": {
+    "base_model": "distilbert-base-uncased",
+    "max_len": 77,
+    "batch_size": 32,
+    "lr": 2e-05,
+    "epochs_max": 3
+  }
+}
