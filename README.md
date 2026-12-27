@@ -15,24 +15,6 @@
 
 ---
 
-## 📋 Daftar Isi
-- [Overview](#-overview)
-- [Dataset](#-dataset)
-- [Preprocessing](#-preprocessing-notebook-01)
-- [Model BiLSTM](#-model-bilstm-notebook-02)
-- [Model DistilBERT](#-model-distilbert-notebook-03)
-- [Perbandingan Model](#-perbandingan-model-notebook-04)
-- [Web App (Flask)](#-web-app-flask)
-- [Live Demo](#-live-demo)
-- [Instalasi & Menjalankan](#-instalasi--menjalankan)
-- [Struktur Project](#-struktur-project)
-- [Teknologi](#-teknologi)
-- [Keterbatasan](#-keterbatasan)
-- [Referensi](#-referensi)
-- [Kontributor](#-kontributor)
-
----
-
 ## 🎯 Overview
 
 Project ini mengimplementasikan sistem **klasifikasi sentimen ulasan hotel** menggunakan dua pendekatan deep learning yang berbeda:
