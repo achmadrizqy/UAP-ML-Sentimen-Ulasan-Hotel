@@ -571,9 +571,14 @@ Ambang 70% dipilih secara manual (variabel `AMBIGUOUS_BELOW` di `app/app.py`) da
 
 ### 🎉 Coba Sekarang
 
-**[[ISI: link live demo]]**
+**[🚀 Buka Aplikasi](https://achrizqynur--hotel-sentiment-web.us-east.modal.run)**
 
-[[ISI: platform hosting yang dipakai dan catatan singkat, mis. model DistilBERT dimuat dari Hugging Face Hub]]
+> Aplikasi di-deploy di **Modal** (serverless). Akses pertama bisa memakan waktu sekitar 1 menit karena model sedang dimuat. Setelah itu langsung responsif.
+
+### Model DistilBERT
+
+Model DistilBERT yang digunakan tersedia di Hugging Face Hub:
+**[achrizqy/hotel-sentiment-distilbert](https://huggingface.co/achrizqy/hotel-sentiment-distilbert)**
 
 ---
 
