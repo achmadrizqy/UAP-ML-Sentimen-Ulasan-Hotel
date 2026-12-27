@@ -522,49 +522,6 @@ Model hanya dilatih untuk **2 kelas**. "Netral / Ambigu" adalah **aturan di leve
 
 Ambang 70% dipilih secara manual (variabel `AMBIGUOUS_BELOW` di `app/app.py`) dan belum dikalibrasi. Akurasi untuk kategori ini tidak dievaluasi.
 
-### Endpoint API
-
-| Endpoint | Method | Fungsi |
-|----------|--------|--------|
-| `/` | GET | Halaman utama (index.html) |
-| `/healthz` | GET | Status server & model termuat |
-| `/api/status` | GET | Metrik & info model |
-| `/api/predict` | POST | Prediksi sentimen |
-| `/api/explain` | POST | Penjelasan kata (LIME) |
-
-### Contoh Response `/api/predict`
-
-```json
-{
-  "text": "The staff were incredibly friendly and the room was spotless.",
-  "results": {
-    "bilstm": {
-      "label": "Positif",
-      "prob_positive": 0.9922,
-      "confidence": 0.9922,
-      "latency_ms": 511.3,
-      "name": "BiLSTM"
-    },
-    "distilbert": {
-      "label": "Positif",
-      "prob_positive": 0.9947,
-      "confidence": 0.9947,
-      "latency_ms": 225.8,
-      "name": "DistilBERT"
-    }
-  },
-  "verdict": {
-    "kind": "positive",
-    "label": "Positif",
-    "confidence": 0.9934,
-    "reason": "Kedua model sepakat menilai Positif dengan keyakinan rata-rata 99%."
-  },
-  "agree": true
-}
-```
-
-> `latency_ms` pada panggilan pertama mencakup pemanasan model (*warm-up*), sehingga tidak bisa dipakai untuk membandingkan kecepatan inferensi kedua model.
-
 ---
 
 ## 🌐 Live Demo
@@ -645,15 +602,6 @@ Output saat server berhasil start:
 [OK]   DistilBERT dimuat dalam 3.1 detik
  * Serving Flask app 'app'
  * Running on http://127.0.0.1:5000
-```
-
-### Melatih Ulang dari Nol (Opsional)
-Jalankan notebook secara berurutan di Google Colab (GPU direkomendasikan):
-```
-Source Code/01_preprocessing_done.ipynb   ← siapkan data
-Source Code/02_model_bilstm_done.ipynb    ← latih BiLSTM (~1 menit)
-Source Code/03_model_distilbert_done.ipynb ← latih DistilBERT (~16 menit, butuh GPU)
-Source Code/04_perbandingan_done.ipynb    ← analisis & grafik perbandingan
 ```
 
 ---
@@ -779,5 +727,3 @@ UAP-ML-Sentimen-Ulasan-Hotel/
 </div>
 
 ---
-
-**Last Updated**: Desember 2026 | **Version**: 1.0.0
